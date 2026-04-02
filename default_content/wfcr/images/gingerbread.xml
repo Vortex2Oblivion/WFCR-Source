@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TextureAtlas imagePath="gingerbread.png" width="2150" height="2417">
+	<SubTexture name="gingerbread0000" x="1720" y="284" width="424" height="269" rotated="true" frameX="-46" frameY="-27" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0001" x="1285" y="520" width="424" height="264" rotated="true" frameX="-51" frameY="-29" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0002" x="1710" y="774" width="420" height="254" rotated="true" frameX="-62" frameY="-35" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0003" x="843" y="1239" width="417" height="247" rotated="true" frameX="-72" frameY="-38" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0004" x="1" y="1758" width="410" height="247" rotated="true" frameX="-75" frameY="-42" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0005" x="442" y="1912" width="247" height="405" frameX="-79" frameY="-43" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0006" x="1096" y="1936" width="248" height="404" frameX="-80" frameY="-44" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0007" x="1595" y="1936" width="249" height="402" frameX="-82" frameY="-46" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0008" x="1345" y="1936" width="249" height="403" frameX="-83" frameY="-46" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0009" x="690" y="1927" width="405" height="246" rotated="true" frameX="-86" frameY="-44" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0010" x="1675" y="1474" width="408" height="248" rotated="true" frameX="-87" frameY="-40" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0011" x="1" y="1499" width="414" height="258" rotated="true" frameX="-80" frameY="-34" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0012" x="850" y="970" width="419" height="268" rotated="true" frameX="-71" frameY="-27" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0013" x="1" y="1010" width="421" height="275" rotated="true" frameX="-64" frameY="-24" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0014" x="857" y="686" width="424" height="283" rotated="true" frameX="-59" frameY="-21" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0015" x="1723" y="1" width="426" height="282" rotated="true" frameX="-60" frameY="-20" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0016" x="1295" y="1" width="427" height="275" rotated="true" frameX="-67" frameY="-21" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0017" x="1" y="240" width="429" height="255" rotated="true" frameX="-82" frameY="-24" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0018" x="865" y="230" width="427" height="233" rotated="true" frameX="-102" frameY="-28" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0019" x="1710" y="554" width="421" height="219" rotated="true" frameX="-115" frameY="-34" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0020" x="1" y="1286" width="418" height="212" rotated="true" frameX="-122" frameY="-38" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0021" x="1689" y="1029" width="414" height="214" rotated="true" frameX="-121" frameY="-43" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0022" x="1" y="2006" width="218" height="410" frameX="-119" frameY="-47" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0023" x="828" y="1707" width="407" height="219" rotated="true" frameX="-118" frameY="-50" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0024" x="416" y="1691" width="411" height="220" rotated="true" frameX="-117" frameY="-48" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0025" x="1261" y="1293" width="413" height="220" rotated="true" frameX="-115" frameY="-46" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0026" x="423" y="1200" width="419" height="220" rotated="true" frameX="-111" frameY="-40" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0027" x="859" y="464" width="425" height="221" rotated="true" frameX="-107" frameY="-34" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0028" x="865" y="1" width="429" height="228" rotated="true" frameX="-94" frameY="-27" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0029" x="1" y="1" width="432" height="238" rotated="true" frameX="-70" frameY="-21" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0030" x="434" y="1" width="430" height="246" rotated="true" frameX="-48" frameY="-19" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0031" x="1293" y="277" width="426" height="242" rotated="true" frameX="-36" frameY="-19" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0032" x="427" y="729" width="424" height="238" rotated="true" frameX="-27" frameY="-21" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0033" x="431" y="248" width="427" height="239" rotated="true" frameX="-21" frameY="-24" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0034" x="431" y="488" width="425" height="240" rotated="true" frameX="-19" frameY="-28" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0035" x="426" y="968" width="423" height="231" rotated="true" frameX="-25" frameY="-32" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0036" x="836" y="1487" width="413" height="219" rotated="true" frameX="-34" frameY="-42" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0037" x="1250" y="1514" width="408" height="207" rotated="true" frameX="-42" frameY="-48" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0038" x="690" y="2174" width="405" height="212" rotated="true" frameX="-40" frameY="-52" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0039" x="1643" y="1723" width="405" height="212" rotated="true" frameX="-43" frameY="-52" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0040" x="1236" y="1722" width="406" height="213" rotated="true" frameX="-47" frameY="-51" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0041" x="220" y="2006" width="221" height="410" frameX="-46" frameY="-47" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0042" x="1689" y="1244" width="414" height="229" rotated="true" frameX="-44" frameY="-42" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0043" x="1282" y="785" width="420" height="240" rotated="true" frameX="-42" frameY="-35" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0044" x="1" y="496" width="425" height="252" rotated="true" frameX="-38" frameY="-28" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0045" x="1" y="749" width="424" height="260" rotated="true" frameX="-38" frameY="-25" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0046" x="1270" y="1026" width="418" height="266" rotated="true" frameX="-40" frameY="-24" frameWidth="366" frameHeight="480"/>
+	<SubTexture name="gingerbread0047" x="420" y="1421" width="415" height="269" rotated="true" frameX="-43" frameY="-25" frameWidth="366" frameHeight="480"/>
+</TextureAtlas>

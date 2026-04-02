@@ -104,10 +104,12 @@ class NoteField extends FieldBase
 	public var zoom:Float = 1;
 
 	////
-	static function drawQueueSort(Obj1:RenderObject, Obj2:RenderObject)
+	static inline function drawQueueSort(Obj1:RenderObject, Obj2:RenderObject)
 	{
 		return FlxSort.byValues(FlxSort.ASCENDING, Obj1.zIndex, Obj2.zIndex);
 	}
+
+	override public function getNotefield() {return this;}
 
 	// does all the drawing logic, best not to touch unless you know what youre doing
 	override function preDraw()

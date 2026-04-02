@@ -1,0 +1,103 @@
+function generateModchart(){
+
+    modManager.registerAux("sinerotate");
+	modManager.quickNode(["sinerotate"], function(vals, pn) {
+		return [vals[0] * Math.sin(curDecBeat / 4), vals[0] * Math.cos(curDecBeat / 4)];
+	}, ["localrotateZ", "fieldRoll"]);
+    
+    modManager.queueSet(-32, "dark", 1, -1);
+    modManager.queueSet(-32, "fieldZ", -600, -1);
+    modManager.queueSet(-32, "opponentSwap", 0.5, -1);
+    modManager.queueSet(-32, "sudden",0.333, -1);
+    modManager.queueSet(-32, "suddenOffset",3, -1);
+    modManager.queueSet(-32, "xmod", 3, -1);
+    modManager.queueSet(-32, "drawDistance", FlxG.height * 3, -1);
+
+
+    modManager.queueEaseL(40, 8, "localrotateX", 90, "cubeInOut", -1);
+
+    modManager.queueEaseL(60, 4, "localrotateX", 360, "cubeInOut", -1);
+    modManager.queueEaseL(60, 4, "dark", 0, "cubeInOut", -1);
+    modManager.queueEaseL(60, 4, "fieldZ", 0, "cubeInOut", -1);
+    modManager.queueEaseL(60, 4, "opponentSwap", 0, "cubeInOut", -1);
+    modManager.queueEaseL(60, 4, "sudden", 0, "cubeInOut", -1);
+    modManager.queueEaseL(60, 4, "suddenOffset", 0, "cubeInOut", -1);
+    modManager.queueEaseL(60, 4, "xmod", 1, "cubeInOut", -1);
+    modManager.queueEaseL(60, 4, "drawDistance", FlxG.height * 1.1, "cubeInOut", -1);
+
+    modManager.queueSet(65, "localrotateX", 0, -1);
+
+
+    for(i in 16...144){
+        if(i % 4 == 0){
+            modManager.queueEaseLB(i, 2, "zigzag", 0, "cubeInOut", -1, (i % 8 == 0 ? -1 : 1));
+            modManager.queueEaseLB(i, 2, "square", 0, "cubeInOut", -1, (i % 8 == 0 ? 1 : -1));
+        }
+    }
+
+    modManager.queueEaseL(316, 4, "fieldZ", 240, "cubeInOut", 0);
+    modManager.queueEaseL(444, 4, "fieldZ", 0, "cubeInOut", 0);
+    modManager.queueEaseL(444, 4, "fieldZ", 240, "cubeInOut", 1);
+    modManager.queueEaseL(572, 4, "fieldZ", 0, "cubeInOut", -1);
+    modManager.queueEaseL(440, 8, "fieldYaw", 360, "sineOut", -1);
+    modManager.queueSet(448,"fieldYaw", 0, -1);
+
+    if (!game.midScroll) {
+        
+        var off:Float = Math.min(FlxG.width, 1280) / 4;
+		var opp:Int = game.playOpponent ? 1 : 0;
+		var oppAlt:Int = game.playOpponent ? 0 : 1;
+
+        modManager.queueEaseL(316, 4, "alpha", 0.6, "cubeInOut", oppAlt);
+
+		var halfKeys:Int = Math.floor(PlayState.keyCount / 2);
+
+		for (i in 0...halfKeys){
+			modManager.queueEaseL(316, 4, 'transform'+i+'X', -off, "cubeInOut", opp);
+            modManager.queueEaseL(444, 4, 'transform'+i+'X', -off, "cubeInOut", oppAlt);
+            modManager.queueEaseL(444, 4, 'transform'+i+'X', 0, "cubeInOut", opp);
+
+
+        }
+		for (i in PlayState.keyCount - halfKeys...PlayState.keyCount){
+            modManager.queueEaseL(316, 4, 'transform'+i+'X', off, "cubeInOut", opp);
+            modManager.queueEaseL(444, 4, 'transform'+i+'X', off, "cubeInOut", oppAlt);
+            modManager.queueEaseL(444, 4, 'transform'+i+'X', 0, "cubeInOut", opp);
+
+        }
+
+
+        modManager.queueEaseL(316, 4, "opponentSwap", 0.5, "cubeInOut", -1);
+        
+        for(i in 0...PlayState.keyCount){
+            modManager.queueEaseL(572, 4, 'transform'+i+'X', 0, "cubeInOut", -1);
+        }
+        modManager.queueEaseL(572, 4, 'opponentSwap', 0, "cubeInOut", -1);
+        modManager.queueEaseL(572, 4, 'alpha', 0, "cubeInOut", -1);
+	}
+
+
+
+    modManager.queueEaseLB(144, 1, "tipsy", 0.5, "backIn", -1);
+    modManager.queueEaseLB(144, 1, "schmovinDrunk", 0.5, "backInOut", -1);
+    modManager.queueEaseLB(208, 1, "tipsy", 0, "backInOut", -1);
+    modManager.queueEaseLB(160, 4, "opponentSwap", 1, "backInOut", -1);
+    modManager.queueEaseLB(176, 4, "opponentSwap", 0, "backInOut", -1);
+    modManager.queueEaseLB(144, 4, "sinerotate", 5, "sineOut", -1);
+
+    modManager.queueEaseL(832, 4, "sinerotate", 0, "sineOut", -1);
+    modManager.queueEaseL(832, 4, "tipsy", 0, "sineOut", -1);
+    modManager.queueEaseL(832, 4, "schmovinDrunk", 0, "sineOut", -1);
+    modManager.queueEaseL(832, 4, "opponentSwap", 0, "sineOut", -1);
+
+
+    modManager.queueEaseL(1584, 16, "wave", 1, "linear", -1);
+    modManager.queueEaseL(2112, 16, "wave", 0, "backIn", -1);
+
+
+    modManager.queueEaseL(1600, 16*4, "localrotateX", -360*3, "cubeOut", -1);
+    modManager.queueEaseL(1664, 16*2, "localrotateX", 0, "cubeOut", -1);
+    modManager.queueEaseL(1696, 16*2, "fieldYaw", 720, "cubeOut", -1);
+    modManager.queueEaseL(1728, 16*2, "localrotateX", 720, "cubeOut", -1);
+
+}

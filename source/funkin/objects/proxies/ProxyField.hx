@@ -31,6 +31,11 @@ class ProxyField extends FieldBase {
 
 	override function draw()
 		drawQueue = proxiedField.drawQueue; // Just use the host field's queue
+
+	override function preDraw() {
+	}
+
+	override public function getNotefield() {return proxiedField;}
 	
 	
 	override function update(elapsed:Float){

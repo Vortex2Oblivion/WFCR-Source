@@ -1,0 +1,5 @@
+function onEventPost(name, value1, value2, pos){
+    if(value1.toLowerCase() == "dad"){
+        this.shader = null;
+    }
+}

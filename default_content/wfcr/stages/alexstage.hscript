@@ -1,0 +1,52 @@
+var sky:FlxSprite;
+var trees:FlxSprite;
+var court:FlxSprite;
+var rocks:FlxSprite;
+var rocks2:FlxSprite;
+var rail:FlxSprite;
+
+var float:FlxSprite;
+var iTime:Float = 0.0;
+
+
+function onLoad(){
+    sky = new FlxSprite(-650, -400);
+    sky.scrollFactor.set(0, 0);
+    sky.loadGraphic(Paths.image("alex/bg_sky"));
+    stage.add(sky);
+
+    trees = new FlxSprite(-700, -400);
+    trees.scrollFactor.set(1/3, 1/3);
+    trees.loadGraphic(Paths.image("alex/rocks_n_trees"));
+    stage.add(trees);
+
+    float = new FlxSprite(-750, -400);
+    float.scrollFactor.set(0.5, 5);
+    float.loadGraphic(Paths.image("alex/floatrock"));
+    stage.add(float);
+
+    rail = new FlxSprite(-1000, -400);
+    rail.scrollFactor.set(0.9, 1);
+    rail.loadGraphic(Paths.image("alex/rail"));
+    stage.add(rail);
+
+    court = new FlxSprite(-1000, -400);
+    court.scrollFactor.set(1, 1);
+    court.loadGraphic(Paths.image("alex/basketball_court"));
+    stage.add(court);
+
+    rocks = new FlxSprite(-1000, -400);
+    rocks.scrollFactor.set(0.925, 1.0);
+    rocks.loadGraphic(Paths.image("alex/middle_rocks"));
+    stage.add(rocks);
+
+    rocks2 = new FlxSprite(-1000, -410);
+    rocks2.scrollFactor.set(1.1, 1.1);
+    rocks2.loadGraphic(Paths.image("alex/front_rocks"));
+    stage.foreground.add(rocks2);
+}
+
+function onUpdate(elapsed:Float){
+    iTime += elapsed;
+    float.y = Math.sin(iTime * (Conductor.bpm  / 200)) * 100 - 575;
+}

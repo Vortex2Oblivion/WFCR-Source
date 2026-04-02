@@ -63,7 +63,7 @@ class FadeTransitionSubstate extends TransitionSubstate
 		updateFunc();
 
 		if (!ClientPrefs.lowQuality) {
-			load.loadGraphic('assets/images/load/load-${FlxG.random.int(1, 5)}.png');
+			load.loadGraphic('assets/images/load/load-${FlxG.random.int(1, 6)}.png');
 			load.screenCenter();
 			load.antialiasing = ClientPrefs.globalAntialiasing;
 		}

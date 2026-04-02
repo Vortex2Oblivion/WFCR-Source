@@ -1,0 +1,22 @@
+{
+	"opponent": [-100, 0],
+	"girlfriend": [220, 80],
+	"boyfriend": [650, 0],
+	
+	"hide_girlfriend": false,
+	
+	"defaultZoom": 0.5,
+
+	"camera_stage": [550, 200],
+	
+	"camera_speed": 1,
+	"camera_opponent": [100, 0],
+	"camera_girlfriend": [0,0],
+	"camera_boyfriend": [160,-200],
+
+	"bg_color": "0xFFFFFFFF",
+
+	"directory": "",
+	"preload": [],
+	"preloadStrings": null
+}

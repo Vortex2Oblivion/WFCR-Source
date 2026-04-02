@@ -98,9 +98,6 @@ class Main extends Sprite
 			}
 		', title);
 		#end
-		#if html5
-		untyped __js__("sadfkjhasdfjklhasdf");
-		#end
 
 		super();
 

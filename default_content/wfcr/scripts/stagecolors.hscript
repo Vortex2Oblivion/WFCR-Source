@@ -1,4 +1,5 @@
 importClass("funkin.scripts.Util");
+importClass("StringTools");
 
 function getShaderFrag(file:String):String{
     return File.getContent('content/wfcr/shaders/'+file+'.frag');
@@ -8,9 +9,13 @@ var shader:CustomShader = new CustomShader(getShaderFrag('HSVEffect'));
 
 var offset:Float = 0;
 
+function contains(s:String, value:String):Bool {
+	return s.indexOf(value) != -1;
+}
+
 function onCreatePost(){
     shader.setFloat("hue", 0);
-    if(PlayState.SONG.song.toLowerCase() == "reborn"){
+    if(contains(PlayState.SONG.song.toLowerCase(), "vip")){
         shader.setFloat("hue", -0.25);
         offset = -0.25;
     }
@@ -44,5 +49,23 @@ function onEvent(name, value1, value2, pos){
     }
     if(name.toLowerCase() == "huechange"){
         shader.tween("hue", value1 + offset, Conductor.stepCrochet * 0.001 * value2);
+    }
+}
+
+function onEventPost(name, value1, value2, pos){
+    if(name.toLowerCase() == "change stage"){
+        shader.setFloat("hue", 0);
+        if(contains(PlayState.SONG.song.toLowerCase(), "vip")){
+            shader.setFloat("hue", -0.25);
+            offset = -0.25;
+        }
+        if(ClientPrefs.shaders != "None"){
+            for (member in game.stage.members){
+                member.shader = shader;
+            }
+            for (member in game.stage.foreground.members){
+                member.shader = shader;
+            }
+        }
     }
 }

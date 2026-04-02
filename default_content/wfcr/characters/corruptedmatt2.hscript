@@ -1,8 +1,11 @@
 
+function contains(s:String, value:String):Bool {
+	return s.indexOf(value) != -1;
+}
 function onCreatePost(){
     if(ClientPrefs.shaders == "None")
         return;
-    if(PlayState.SONG.song.toLowerCase() == "reborn"){
+    if(contains(PlayState.SONG.song.toLowerCase(), "vip")){
 
         var rim = new DropShadowShader();
         rim.setAdjustColor(-46, 0, -25, -20);
@@ -17,8 +20,15 @@ function onCreatePost(){
         });
     }
     else{
-        this.shader = Paths.getShader(PlayState.SONG.song.toLowerCase() == "reborn" ? 'ChromAbGreenPurple' : 'ChromAbEffectR');
+        this.shader = Paths.getShader(contains(PlayState.SONG.song.toLowerCase(), "vip") ? 'ChromAbGreenPurple' : 'ChromAbEffectR');
         this.shader.setFloat("strength", 0.0075);
         this.useFramePixels = true;
+    }
+}
+
+
+function onEventPost(name, value1, value2, pos){
+    if(value1.toLowerCase() == "dad"){
+        this.shader = null;
     }
 }

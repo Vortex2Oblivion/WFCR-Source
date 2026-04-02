@@ -1,0 +1,226 @@
+function generateModchart(){
+	// fuck you doing this by hand
+	var steps = [
+		32,
+		38,
+		42,
+		52,
+		64,
+		70,
+		76,
+		88,
+		92, 
+		94,
+		96,
+		102,
+		108,
+		116,
+		128,
+		134,
+		140,
+		148,
+		154,
+		160,
+		166,
+		172,
+		180,
+		192,
+		198,
+		204,
+		216,
+		218,
+		220,
+		222,
+		228,
+		236,
+		244,
+		256,
+		262,
+		268,
+		276,
+		308,
+		310
+	];
+	for(i => step in steps){
+		var m = i % 2 == 0 ? 1 : -1;
+		modManager.queueEaseL(step-0.25, 0.25, "bumpy", 1 * m, "cubeIn", -1);
+		modManager.queueEaseL(step, 4, "bumpy", 0, "cubeOut", -1);
+		modManager.queueEaseL(step-0.25, 0.25, "schmovinDrunkZ", 1 * m, "cubeIn", -1);
+		modManager.queueEaseL(step, 4, "schmovinDrunkZ", 0, "cubeOut", -1);
+		modManager.queueEaseL(step-0.25, 0.25, "schmovinTipsy", 1 * m, "cubeIn", -1);
+		modManager.queueEaseL(step, 4, "schmovinTipsy", 0, "cubeOut", -1);
+		modManager.queueEaseL(step-0.25, 0.25, "invert", 0.5 * m, "cubeIn", -1);
+		modManager.queueEaseL(step, 4, "invert", 0, "cubeOut", -1);
+		modManager.queueEaseL(step-0.25, 0.25, "scale", 1.5, "cubeIn", -1);
+		modManager.queueEaseL(step, 4, "scale", 1, "cubeOut", -1);
+		for(j in 0...PlayState.keyCount){
+			modManager.queueEaseL(step-0.25, 0.25, "confusionXOffset" + j, (75 * m) * (j % 2 == 0 ? 1 : -1), "cubeIn", -1);
+			modManager.queueEaseL(step, 4, "confusionXOffset" + j , 0, "cubeOut", -1);
+			modManager.queueEaseL(step-0.25, 0.25, "confusionYOffset" + j, (75 * m) * (j % 2 == 0 ? 1 : -1), "cubeIn", -1);
+			modManager.queueEaseL(step, 4, "confusionYOffset" + j , 0, "cubeOut", -1);
+		}
+	}
+	modManager.queueEaseL(288, 16, "confusionOffset", 360, "cubeInOut", -1);
+}
+
+// old drafts lmao keeping this here so people can see that ive remade this thing like 3 times lol
+
+/*function onModifierRegisterPost() {
+	modManager.registerAux("fieldJump");
+	modManager.quickNode(["fieldJump"], function(vals, pn) {
+		return [-Math.abs(45 * vals[0] * Math.sin(curDecBeat * 1.5))];
+	}, ["fieldY"]);
+}
+
+function generateModchart(){
+	modManager.queueSet(-32, "unboundedReverse", 1, -1);
+	modManager.queueSet(-32, "bumpy", 1, -1);
+	modManager.queueSet(-32, "square", 0.25, -1);
+	modManager.queueSet(-32, "bumpyY", 0.5, -1);
+	for(i in -32...136){
+		//modManager.queueEaseLB(i, 3, "move"+(i%4)+"Y", 0, "sineOut", -1, 0.33);
+		//modManager.queueEaseLB(i, 3, "move"+(i%4)+"Z", 0, "sineOut", -1, FlxG.random.bool(50) ? -0.5 : 0.5);
+		modManager.queueEaseLB(i, 3, "confusionOffset"+(Math.max(0,i)%4), 0, "sineOut", -1, 360);
+	}
+	modManager.queueEaseLB(72, 1, "fieldJump", 1, "sineOut", -1);
+	modManager.queueEaseLB(136, 2, "fieldJump", 0, "sineOut", -1);
+	modManager.queueEaseLB(136, 2, "opponentSwap", 0.5, "sineOut", 0);
+	modManager.queueEaseLB(136, 2, "drawDistance", FlxG.width * 1.1, "sineOut", -1);
+
+	modManager.queueEaseLB(136, 2, "fieldRoll", 90, "sineOut", 0);
+	modManager.queueEaseLB(136, 2, "fieldX", 200, "sineOut", 0);
+	modManager.queueEaseLB(148, 4, "fieldX", -200, "bounceInOut", 0);
+	modManager.queueEaseLB(148, 4, "reverse", 1, "bounceInOut", 0);
+
+	modManager.queueEaseLB(136, 2, "alpha", 1, "sineOut", 1);
+}
+
+/*importClass("funkin.modchart.modifiers.optional.WiggleModifier");
+
+function onModifierRegisterPost() {
+	modManager.quickRegister(new WiggleModifier(modManager));
+    modManager.registerAux("sinerotateY");
+    modManager.quickNode(['sinerotateY'], function(inputs, pN){
+        return [(FlxMath.fastSin(curDecBeat / 4)) * inputs[0]];
+    }, ["localrotateY"]);
+
+	 modManager.registerAux("sinerotateZ");
+    modManager.quickNode(['sinerotateZ'], function(inputs, pN){
+        return [(FlxMath.fastSin(curDecBeat / 4)) * inputs[0]];
+    }, ["localrotateZ"]);
+
+	modManager.registerAux("sinemoveZ");
+    modManager.quickNode(['sinemoveZ'], function(inputs, pN){
+        return [(FlxMath.fastSin(curDecBeat / 8)) * inputs[0] + inputs[0] * 2];
+    }, ["fieldZ"]);
+}
+
+/*var extraField;
+
+function onPlayfieldCreationPost(){
+	extraField = newPlayField();
+	extraField.autoPlayed = true;
+	extraField.isPlayer = false;
+	extraField.characters = []; // so no animations play
+	extraField.playerId = 0;
+	extraField.noteHitCallback = game.opponentNoteHit;
+	modManager.activeMods.push([]); // so the mod manager knows it exists
+	modManager.touchedMods.push([]); // ditto
+
+	//extraField.noteField.visible = false;
+}
+
+
+function generateModchart(){
+	modManager.queueSet(-32, "disableDrawDistMult", 1.5, -1);
+
+	modManager.queueSet(-32, "wiggle", 0.075, -1);
+	modManager.queueSet(-32, "wiggleSpeed", Math.PI * 6, -1);
+	for(i in 0...136){
+		modManager.queueEaseLB(i, 3, "move"+(i%4)+"Y", 0, "sineOut", -1, 0.33);
+		modManager.queueEaseLB(i, 3, "move"+(i%4)+"Z", 0, "sineOut", -1, FlxG.random.bool(50) ? -0.5 : 0.5);
+		modManager.queueEaseLB(i, 3, "confusionOffset"+(i%4), 0, "sineOut", -1, 360);
+	}
+    /*var shit = Song.loadFromJson("hotwiire-hard", "hotwiire");
+	var noteData = shit.notes;
+	game.generateNotes(noteData, true, true, 4, [extraField]);
+	modManager.queueSet(-32, "schmovinSpiralXSpeed", 1, -1);
+	modManager.queueSet(-32, "schmovinSpiralYSpeed", 1, -1);
+	modManager.queueSet(-32, "schmovinSpiralZSpeed", 1, -1);
+	//modManager.queueSet(-32, "fieldX", -1000, 1);
+	modManager.queueEase(540, 544,  "wiggle", 0, "sineOut", -1);
+	modManager.queueEase(540, 544,  "flip", -1, "sineOut", 1);
+	modManager.queueEase(540, 544, "opponentSwap", 0.5, "sineOut", 1);
+	modManager.queueEase(540, 544, "fieldPitch", -45, "sineOut", 1);
+	modManager.queueEase(540, 544, "scale", 2, "sineOut", 1);
+	modManager.queueEase(540, 544, "fieldY", -100, "sineOut", 1);
+	modManager.queueEase(540, 544, "alpha", 0.75, "sineOut", 1);
+
+	modManager.queueEase(544, 560, "opponentSwap", 1, 'sineOut', 0);
+	modManager.queueEase(560, 576, "opponentSwap", 0, 'sineIn', 0);
+	modManager.queueEase(576, 592, "opponentSwap", 0.5, 'sineInOut', 0);
+	modManager.queueEase(592, 604, "reverse", 1, 'bounceInOut', 0);
+	modManager.queueEase(608, 624, "opponentSwap", 1, 'sineInOut', 0);
+	modManager.queueEase(624, 640, "opponentSwap", 0, 'sineOut', 0);
+	modManager.queueEase(640, 656, "opponentSwap", 0.5, 'sineOut', 0);
+	modManager.queueEase(656, 672, "reverse", 0, 'bounceInOut', 0);
+
+	modManager.queueEase(672, 676, "fieldPitch", -45, "sineOut", 0);
+	modManager.queueEase(672, 676, "scale", 2, "sineOut", 0);
+	modManager.queueEase(672, 676, "fieldY", -100, "sineOut", 0);
+	modManager.queueEase(672, 676,  "flip", -1, "sineOut", 0);
+
+	modManager.queueEase(672, 676, "fieldPitch", 0, "sineOut", 1);
+	modManager.queueEase(672, 676, "scale", 1, "sineOut", 1);
+	modManager.queueEase(672, 676, "fieldY", 0, "sineOut", 1);
+	modManager.queueEase(672, 676,  "flip", 0, "sineOut", 1);
+
+	modManager.queueEase(672, 688, "opponentSwap", 1, 'sineOut', 1);
+	modManager.queueEase(688, 704, "opponentSwap", 0, 'sineIn', 1);
+	modManager.queueEase(704, 720, "opponentSwap", 0.5, 'sineInOut', 1);
+	modManager.queueEase(720, 732, "reverse", 1, 'bounceInOut', 1);
+	modManager.queueEase(736, 752, "opponentSwap", 1, 'sineInOut', 1);
+	modManager.queueEase(752, 768, "opponentSwap", 0, 'sineOut', 1);
+	modManager.queueEase(768, 784, "opponentSwap", 0.5, 'sineOut', 1);
+	modManager.queueEase(784, 796, "reverse", 0, 'bounceInOut', 1);
+
+	modManager.queueEase(832, 848, "opponentSwap", 0, 'sineOut', -1);
+	modManager.queueEase(832, 848, "reverse", 0, 'sineOut', -1);
+	modManager.queueEase(832, 848, "flip", 0, 'sineOut', -1);
+	modManager.queueEase(832, 848, "fieldPitch", 0, 'sineOut', -1);
+	modManager.queueEase(832, 848, "scale", 1, 'sineOut', -1);
+	modManager.queueEase(832, 848, "fieldY", 0, 'sineOut', -1);
+	modManager.queueEase(832, 848, "alpha", 0, 'sineOut', -1);
+
+
+	modManager.queueEase(1084, 1088, "schmovinSpiralX", 3, 'sineOut', 0);
+	modManager.queueEase(1084, 1088, "schmovinSpiralY", 3, 'sineOut', 0);
+	modManager.queueEase(1084, 1088, "schmovinSpiralZ", 3, 'sineOut', 0);
+	modManager.queueEase(1084, 1088, "xmod", 0.25, 'sineOut', 0);
+	modManager.queueEase(1084, 1088, "reverse", 0.5, 'sineOut', 0);
+	modManager.queueEase(1084, 1088, "opponentSwap", 0.5, 'sineOut', 0);
+	modManager.queueEase(1084, 1088, "sinerotateY", 65, 'sineOut', 0);
+	modManager.queueEase(1084, 1088, "sinerotateZ", -15, 'sineOut', 0);
+	modManager.queueEase(1084, 1088, "sinemoveZ", 65, 'sineOut', 0);
+
+
+	modManager.queueEase(1212, 1216, "schmovinSpiralX", 0, 'sineOut', 0);
+	modManager.queueEase(1212, 1216, "schmovinSpiralY", 0, 'sineOut', 0);
+	modManager.queueEase(1212, 1216, "schmovinSpiralZ", 0, 'sineOut', 0);
+	modManager.queueEase(1212, 1216, "xmod", 1, 'sineOut', 0);
+	modManager.queueEase(1212, 1216, "reverse", 0, 'sineOut', 0);
+	modManager.queueEase(1212, 1216, "opponentSwap", 0, 'sineOut', 0);
+	modManager.queueEase(1212, 1216, "sinerotateY", 0, 'sineOut', 0);
+	modManager.queueEase(1212, 1216, "sinerotateZ", 0, 'sineOut', 0);
+	modManager.queueEase(1212, 1216, "sinemoveZ", 0, 'sineOut', 0);
+
+	modManager.queueEase(1212, 1216, "schmovinSpiralX", 3, 'sineOut', 1);
+	modManager.queueEase(1212, 1216, "schmovinSpiralY", 3, 'sineOut', 1);
+	modManager.queueEase(1212, 1216, "schmovinSpiralZ", 3, 'sineOut', 1);
+	modManager.queueEase(1212, 1216, "xmod", 0.25, 'sineOut', 1);
+	modManager.queueEase(1212, 1216, "reverse", 0.5, 'sineOut', 1);
+	modManager.queueEase(1212, 1216, "opponentSwap", 0.5, 'sineOut', 1);
+	modManager.queueEase(1212, 1216, "sinerotateY", 65, 'sineOut', 1);
+	modManager.queueEase(1212, 1216, "sinerotateZ", -15, 'sineOut', 1);
+	modManager.queueEase(1212, 1216, "sinemoveZ", 65, 'sineOut', 1);
+}*/

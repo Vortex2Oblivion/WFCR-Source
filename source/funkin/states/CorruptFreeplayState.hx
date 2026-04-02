@@ -17,6 +17,7 @@ import flixel.tweens.FlxEase;
 import openfl.filters.ShaderFilter;
 
 using funkin.CoolerStringTools;
+using StringTools;
 
 class CorruptFreeplayState extends MusicBeatState {
 	var buttons:ButtonGroup;
@@ -61,7 +62,15 @@ class CorruptFreeplayState extends MusicBeatState {
 		'hatarii',
 		'wretched',
 		'ballin',
-		'bounce'
+		'bounce',
+		// DiiLC / V2 stuff
+		'epilepsii',
+		'overkiill',
+		'hotwiire',
+		'aniihilation',
+		'hohohomebrew',
+		'thriiman',
+		'hatarii-vip',
 	];
 
 	public var ports:Map<String, FreeplayPortrait> = new Map<String, FreeplayPortrait>();
@@ -96,7 +105,14 @@ class CorruptFreeplayState extends MusicBeatState {
 		"hatarii" => "mattakrio",
 		"wretched" => "matttommy",
 		"ballin" => "matttommy",
-		"bounce" => "bounce"
+		"bounce" => "bounce",
+		"epilepsii" => "alex",
+		"thriiman" => "alex",
+		"hotwiire" => "tommy2",
+		"aniihilation" => "matt2",
+		"overkiill" => "matt2",
+		"hohohomebrew" => "matt",
+		"hatarii-vip" => "matt2",
 	];
 
 	private var portsList:Array<String> = [
@@ -107,7 +123,9 @@ class CorruptFreeplayState extends MusicBeatState {
 		'bounce',
 		'tommyakiro',
 		'matttommy',
-		'mattakrio'
+		'mattakrio',
+		'alex',
+		'tommy2'
 	];
 
 	var glitch:GlitchEffect = new GlitchEffect();
@@ -130,9 +148,8 @@ class CorruptFreeplayState extends MusicBeatState {
 		#if DISCORD_ALLOWED
 		funkin.api.Discord.DiscordClient.changePresence('In the menus');
 		#end
-
 		@:privateAccess
-		if(FileSystem.exists(FlxSharedObject.getPath("ShadowMario/WiiFunkin", "funkin"))){
+		if (FileSystem.exists(FlxSharedObject.getPath("ShadowMario/WiiFunkin", "funkin"))) {
 			songs.insert(songs.indexOf("final-timeout"), "nostalgia");
 		}
 
@@ -175,6 +192,7 @@ class CorruptFreeplayState extends MusicBeatState {
 
 		for (image in portsList) {
 			var port:FreeplayPortrait = new FreeplayPortrait(image);
+			port.x = FlxG.width - port.width;
 			add(port);
 			ports.set(image, port);
 		}
@@ -313,9 +331,9 @@ class CorruptFreeplayState extends MusicBeatState {
 
 		up.y = FlxMath.lerp(up.y, ((FlxG.height - up.height) / 2) - 52, elapsed * 9.6);
 		down.y = FlxMath.lerp(down.y, ((FlxG.height - down.height) / 2) + 52, elapsed * 9.6);
-		if(actualCurSelectedBecauseFuckYouIDontFeelLikeRewritingThisWholeThing >= buttons.members.length){
+		if (actualCurSelectedBecauseFuckYouIDontFeelLikeRewritingThisWholeThing >= buttons.members.length) {
 			actualCurSelectedBecauseFuckYouIDontFeelLikeRewritingThisWholeThing = buttons.members.length - 1;
-		} 
+		}
 		if (Progress.isSongUnlocked(buttons.members[actualCurSelectedBecauseFuckYouIDontFeelLikeRewritingThisWholeThing].songName)
 			&& (controls.ACCEPT
 				|| (FlxG.mouse.justPressed
@@ -337,7 +355,7 @@ class CorruptFreeplayState extends MusicBeatState {
 				if (Progress.isSongUnlocked("bounce") && port.name.toLowerCase() == "bounce") {
 					targetGlitch = 0.035;
 				} else if (Progress.isSongUnlocked("bounce")
-					&& songs[actualCurSelectedBecauseFuckYouIDontFeelLikeRewritingThisWholeThing].toLowerCase() == "reborn") {
+					&& songs[actualCurSelectedBecauseFuckYouIDontFeelLikeRewritingThisWholeThing].toLowerCase().contains("vip")) {
 					targetHue = -0.25;
 				} else {
 					targetGlitch = 0;
@@ -364,7 +382,6 @@ class CorruptFreeplayState extends MusicBeatState {
 		}
 		return actualCurSelectedBecauseFuckYouIDontFeelLikeRewritingThisWholeThing = v;
 	}
-
 }
 
 class FreeplayPortrait extends FlxSprite {
@@ -387,12 +404,12 @@ class FreeplayPortrait extends FlxSprite {
 		alpha = FlxMath.lerp(alpha, targetAlpha, elapsed * 5);
 	}
 
-	public function doEasterEgg(e:Bool){
-		if(_doEasterEgg){
+	public function doEasterEgg(e:Bool) {
+		if (_doEasterEgg) {
 			loadGraphic("assets/images/freeplay/port/akiro.png");
 			_doEasterEgg = false;
 		}
-		if(e){
+		if (e) {
 			loadGraphic("assets/images/freeplay/port/akirowo.png");
 			_doEasterEgg = true;
 		}
@@ -440,7 +457,7 @@ class ButtonGroup extends FlxTypedSpriteGroup<FreeplayButton> {
 		if (value != null && value != curSelected)
 			FlxG.sound.play(Paths.sound("scrollMenu"), 0.4);
 
-		cast(FlxG.state, CorruptFreeplayState).ports.get("akiro")?.doEasterEgg(FlxG.random.bool((1/300)*100));
+		cast(FlxG.state, CorruptFreeplayState).ports.get("akiro")?.doEasterEgg(FlxG.random.bool((1 / 300) * 100));
 
 		return curSelected = value;
 	}

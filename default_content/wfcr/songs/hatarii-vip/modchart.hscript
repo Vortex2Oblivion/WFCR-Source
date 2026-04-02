@@ -1,0 +1,62 @@
+function generateModchart(){
+    modManager.queueSet(0, "tipsySpeed", 3, -1);
+    modManager.queueSet(-32, "unboundedReverse", 1, -1);
+    modManager.queueSet(-32, "opponentSwap", 0.5, -1);
+    modManager.queueSet(-32, "reverse", 2, 1);
+    modManager.queueSet(-32, "reverse", -1, 0);
+    modManager.queueEase(0, 128, "rotateX", 360*3, "circIn", -1);
+    modManager.queueEase(0, 128, "reverse", 1, "circIn", 1);
+    modManager.queueEase(0, 128, "reverse", 0, "circIn", 0);
+    modManager.queueEase(0, 128, "alpha", 0.5, "circIn", 1);
+
+    /*for(i in 0...4){
+        modManager.queueEaseL(360 + i * 2, 4, "reverse"+i, 1, "expoOut", -1);
+    }
+
+    
+    for(i in 0...4){
+        modManager.queueEaseL(376 + i * 2, 4, "reverse"+i, 0, "expoOut", -1);
+    }
+
+    for(i in 0...4){
+        modManager.queueEaseL(776 + i * 2, 4, "reverse"+i, 1, "expoOut", -1);
+    }
+
+    
+    for(i in 0...4){
+        modManager.queueEaseL(792 + i * 2, 4, "reverse"+i, 0, "expoOut", -1);
+    }*/
+
+
+
+
+    for(i in 128...256){
+        if(i % 16 == 0){
+            modManager.queueEaseL(i, 12, "fieldYaw", (i % 32 == 0 ? 25 : -25), "quintOut", -1);
+            modManager.queueEaseL(i, 12, "fieldX", (i % 32 == 0 ? 360 : -360), "quintOut", -1);
+        }
+    }
+    modManager.queueEaseL(256, 4, "fieldYaw", 0, "backOut", -1);
+    modManager.queueEaseL(256, 4, "fieldX", 0, "backOut", -1);
+    modManager.queueEaseL(256, 4, "opponentSwap", 0, "backOut", -1);
+    modManager.queueEaseL(256, 4, "reverse", 0, "backOut", -1);
+    modManager.queueEaseL(256, 4, "alpha", 0, "backOut", -1);
+
+    for(bump in [268, 276, 288, 294, 300, 308, 314, 320, 332, 340, 352, 358, 372, 384, 394, 402, 
+        410, 414, 416, 426, 434, 442, 446, 448, 449, 450, 451, 464, 468, 472, 480, 488, 499, 512,
+        522, 530, 538, 544, 554, 562, 570, 574, 576, 586, 594, 602, 606, 608, 618, 627, 634, 672,
+        682, 691, 699, 702, 704, 714, 723, 730, 734, 736, 746, 755, 762, 766, 768, 773]){
+        modManager.queueEaseL(bump, 4, "scale", 1, "circOut", -1, 1.6667);
+        modManager.queueEaseL(bump, 4, "tipsy", 0, "circOut", -1, -2);
+        modManager.queueEaseL(bump, 4, "schmovinDrunkY", 0, "circOut", -1, 1.125);
+        modManager.queueEaseL(bump, 4, "schmovinDrunkZ", 0, "circOut", -1, -1.025);
+    }
+
+    /*modManager.queueEaseL(360, 2, "localrotateX", 60, "sineOut", -1);
+    modManager.queueEaseL(362, 2, "localrotateX", 120, "sineOut", -1);
+    modManager.queueSet(362, "localrotateX", 120+360, -1);
+    modManager.queueEaseL(362, 2, "reverse", 1, "sineOut", -1);
+    modManager.queueEaseL(364, 2, "localrotateX", 300, "sineOut", -1);
+    modManager.queueEaseL(366, 2, "localrotateX", 360, "sineOut", -1);*/
+
+}

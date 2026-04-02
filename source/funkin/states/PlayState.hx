@@ -2852,6 +2852,7 @@ class PlayState extends MusicBeatState {
 		var oldChar:Character;
 		var newChar:Character;
 		var varName:String;
+		
 
 		switch (charType) {
 			default:
@@ -2911,6 +2912,8 @@ class PlayState extends MusicBeatState {
 		// (this also gets called for the characters set by the chart's player1/player2)
 
 		oldChar.alpha = 0.00001;
+		newChar.shader = oldChar.shader;
+		oldChar.shader = null;
 		oldChar.setOnScripts("used", false);
 		oldChar.callOnScripts("changedOut", [oldChar, newChar]);
 
@@ -3184,6 +3187,7 @@ class PlayState extends MusicBeatState {
 		callOnScripts('onEvent', [eventName, value1, value2, time]);
 		if (eventScripts.exists(eventName))
 			callScript(eventScripts.get(eventName), "onTrigger", [value1, value2, time]);
+		callOnScripts('onEventPost', [eventName, value1, value2, time]);
 	}
 
 	//// Kinda rewrote the camera shit so that its 'easier' to mod
@@ -4658,7 +4662,8 @@ class PlayState extends MusicBeatState {
 		"corruptedmatt" => "phase1",
 		"corruptedmatt2" => "phase2",
 		"cakiro" => "akiro",
-		"corruptedtommy" => "tommy"
+		"corruptedtommy" => "tommy",
+		"alex" => "alex",
 	];
 }
 

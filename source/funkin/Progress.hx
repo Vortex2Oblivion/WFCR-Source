@@ -51,6 +51,14 @@ class Progress {
 		"ballin" => "storyComplete",
 		"bounce" => "storyComplete",
 		"test" => "playedMatt",
+		"hotwiire" => "playedMatt",
+		"hatarii-vip" => "playedMatt",
+		"hohohomebrew" => "playedMatt",
+		"fiision" => "playedMatt",
+		"epilepsii" => "playedMatt",
+		"overkiill" => "playedMatt",
+		"aniihilation" => "playedMatt",
+		"thriiman" => "playedMatt"
 	];
 
 	public static function getCondition(condition:String):Bool {
@@ -60,7 +68,8 @@ class Progress {
 			case "playedtommy":
 				return getData("playedTommyRoute1") || getData("playedTommyRoute2");
 			case "storycomplete":
-				return getData("playedAkiroRoute1") && getData("playedAkiroRoute2") && getData("playedTommyRoute1") && getData("playedTommyRoute2") && getCondition("playedMatt");
+				return getData("playedAkiroRoute1") && getData("playedAkiroRoute2") && getData("playedTommyRoute1") && getData("playedTommyRoute2")
+					&& getCondition("playedMatt");
 		}
 		return getData(condition);
 	}

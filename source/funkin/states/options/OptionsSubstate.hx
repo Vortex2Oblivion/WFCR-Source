@@ -322,8 +322,6 @@ class OptionsSubstate extends MusicBeatSubstate
 			case 'showFPS':
 				if (Main.fpsVar != null)
 					Main.fpsVar.visible = val;
-			case 'vSync':
-				FlxG.stage.window.vsync = val;
 			case 'bread':
 				if (Main.bread != null)
 					Main.bread.visible = val;

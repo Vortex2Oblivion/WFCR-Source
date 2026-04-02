@@ -1,0 +1,38 @@
+{
+	"animations": [
+		{
+			"loop": true,
+			"cameraOffset": [
+				0,
+				-30
+			],
+			"offsets": [
+				-100,
+				-140
+			],
+			"anim": "idle",
+			"fps": 60,
+			"name": "gingerbread",
+			"indices": null
+		}
+	],
+	"no_antialiasing": false,
+	"image": "gingerbread",
+	"position": [
+		0,
+		0
+	],
+	"healthicon": "face",
+	"flip_x": false,
+	"healthbar_colors": [
+		161,
+		161,
+		161
+	],
+	"camera_position": [
+		0,
+		0
+	],
+	"sing_duration": 6.1,
+	"scale": 1
+}

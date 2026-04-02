@@ -2,6 +2,10 @@ importClass("funkin.objects.Character");
 
 var speaker:Character = new Character(this.x, this.y, 'speaker');
 
+function contains(s:String, value:String):Bool {
+	return s.indexOf(value) != -1;
+}
+
 function onCreatePost(){
     speaker.setupCharacter();
     speaker.x -= 450;
@@ -9,7 +13,7 @@ function onCreatePost(){
     speaker.antialiasing = ClientPrefs.globalAntialiasing;
     game.addBehindGF(speaker);
 
-    if(ClientPrefs.shaders != 'None' && PlayState.SONG.song.toLowerCase() == "reborn"){
+    if(ClientPrefs.shaders != 'None' && contains(PlayState.SONG.song.toLowerCase(), "vip")){
 
         var rim = new DropShadowShader();
         rim.setAdjustColor(-46, -38, -25, -20);

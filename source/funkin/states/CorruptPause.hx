@@ -168,7 +168,7 @@ class CorruptPause extends MusicBeatSubstate {
 		shader.setFloat("hue", -0.25);
 		for (member in members) {
 			member.cameras = [FlxG.cameras.list[FlxG.cameras.list.length - 1]];
-			if (PlayState.SONG.song.toLowerCase() == "reborn" && ClientPrefs.shaders != "None") {
+			if (PlayState.SONG.song.toLowerCase().contains("vip") && ClientPrefs.shaders != "None") {
 				cast(member, FlxSprite).shader = shader;
 			}
 			cast(member, FlxSprite).updateHitbox();

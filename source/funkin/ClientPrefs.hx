@@ -924,8 +924,6 @@ class ClientPrefs
 			FlxG.updateFramerate = Math.floor(framerate);
 		}
 
-		FlxG.stage.window.vsync = vSync;
-
 		Main.downloadBetas = Version.isBeta || ClientPrefs.downloadBetas;
 	}
 

@@ -1,0 +1,21 @@
+function generateModchart(){
+    modManager.queueSet(128, "beat", 1, -1);
+    modManager.queueEase(256, 260,  "split", 1, FlxEase.circOut, -1);
+    modManager.queueEase(320, 324,  "localrotateX", 180, FlxEase.circOut, -1);
+    modManager.queueEase(528, 532,  "local2rotateX", 180, FlxEase.circOut, -1);
+    modManager.queueEase(536, 540,  "local0rotateX", 180, FlxEase.circOut, -1);
+    modManager.queueEase(544, 548,  "split", 0, FlxEase.circOut, -1);
+    modManager.queueEase(552, 556,  "local1rotateX", 180, FlxEase.circOut, -1);
+    modManager.queueEase(560, 564,  "local3rotateX", 180, FlxEase.circOut, -1);
+    modManager.queueEase(568, 572,  "reverse", 1, FlxEase.circOut, -1);
+    modManager.queueEase(576, 580,  "localrotateX", 360, FlxEase.circOut, -1);
+    modManager.queueEase(584, 588,  "split", 1, FlxEase.circOut, -1);
+
+    for(thing in  ["localrotateX", "local0rotateX", "local1rotateX", "local2rotateX", "local3rotateX", "split", "reverse"]){
+        modManager.queueEase(640, 644,  thing, 0, FlxEase.circOut, -1);
+    }
+    modManager.queueSet(896, "beat", 0, -1);
+    modManager.queueSet(928, "beatY", 1, -1);
+        modManager.queueSet(1056, "beatY", 0, -1);
+
+}

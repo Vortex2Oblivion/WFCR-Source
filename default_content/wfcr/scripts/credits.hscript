@@ -7,6 +7,11 @@ function getShaderFrag(file:String):String{
     return File.getContent('content/wfcr/shaders/'+file+'.frag');
 }
 
+
+function contains(s:String, value:String):Bool {
+	return s.indexOf(value) != -1;
+}
+
 var shader:CustomShader = new CustomShader(getShaderFrag('HSVEffect'));
 
 function onCreatePost(){
@@ -30,7 +35,7 @@ function onCreatePost(){
     text.setFormat(Paths.font("droidbold.ttf"), 30, FlxColor.WHITE, FlxTextAlign.LEFT, FlxTextBorderStyle.OUTLINE_FAST, FlxColor.BLACK);
     text.borderSize = 1.25;
     game.add(text);
-    if(ClientPrefs.shaders != 'None' && PlayState.SONG.song.toLowerCase() == "reborn"){
+    if(ClientPrefs.shaders != 'None' && contains(PlayState.SONG.song.toLowerCase(), "vip")){
 
         shader.setFloat("hue", -0.25);
         credit.shader = shader;

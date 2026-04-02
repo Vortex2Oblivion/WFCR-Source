@@ -1,0 +1,36 @@
+{
+	"song": {
+		"events": [
+			[
+				57600,
+				[
+					[
+						"Change Character",
+						"dad",
+						"cakiro"
+					],
+					[
+						"Change Stage",
+						"akirolol",
+						"true"
+					]
+				]
+			],
+			[
+				117942.857142857,
+				[
+					[
+						"Change Character",
+						"dad",
+						"corruptedtommy"
+					],
+					[
+						"Change Stage",
+						"corruptedfrisbee",
+						"true"
+					]
+				]
+			]
+		]
+	}
+}

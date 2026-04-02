@@ -10,12 +10,16 @@ NobodyKnows::nk::Music::https://www.youtube.com/@NobodyKnowsLikesGirls
 MLOM::mlom::Music::https://www.youtube.com/@mlomofficial
 Crxssed::crxssed::Music::https://www.youtube.com/@crxssed_
 Kat::kat::Music::https://www.youtube.com/@KatIsDumbbb
+Razzl::razzl::Music::https://www.youtube.com/channel/UCKfSbn1Roak2mSU_kkssCDw
+IvanoDrako::ivano::Music::https://www.youtube.com/channel/UCD9J52LV48q8CXTfFprUUvQ
+BlakMiles::blakmiles::Music::https://www.youtube.com/@blakmiles
 Oddestial::dane::Music, Art::https://www.youtube.com/@oddane/videos
 Spike_1012::spike::Art::https://x.com/Spike_1012
 Tellyvsn::telly::Art::https://bsky.app/profile/tellyvsn.bsky.social
 Modeus::modeus::Art::https://www.youtube.com/@mdthemartist
 Yosibu::yosibu::Art::https://www.youtube.com/@yos1bu
 ChronikMelody::melody::Art::https://www.twitch.tv/melodicmelancholy_va
+Spitfire::spitfire::Art::https://www.youtube.com/channel/UC-LCcL-k3TBmFyMzw73LnlA
 Sans_Wawa::wawasans::Cutscene Animator::https://www.youtube.com/@wawa_sans
 RhysRJJ::rhys::Charting::https://bsky.app/profile/rhysrjj.bsky.social
 Xyriax::xyriax::Charting::https://www.youtube.com/@Xyriax
